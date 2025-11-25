@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dentista Blindado 360™ — Perito Judicial</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-gold: #FFD700;
+        --secondary-gold: #B8860B;
+        --tech-blue: #00f2ff;
+        --bg-dark: #050505;
+        --bg-card: rgba(255, 255, 255, 0.03);
+        --glow-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--bg-dark);
+        color: #e0e0e0;
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='4' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        overflow-x: hidden;
+    }
+
+    .tech-accent {
+        font-family: 'Roboto Mono', monospace;
+        color: var(--tech-blue);
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    section {
+        padding: 80px 10%;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        position: relative;
+    }
+
+    section::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 1px;
+        background: linear-gradient(to bottom, transparent, var(--primary-gold), transparent);
+        opacity: 0.3;
+    }
+
+    h1, h2, h3 {
+        color: var(--primary-gold);
+        font-weight: 800;
+        letter-spacing: -1px;
+        background: linear-gradient(90deg, var(--primary-gold), #fff, var(--primary-gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% auto;
+        animation: shine 5s linear infinite;
+    }
+
+    h1 { font-size: 3rem; line-height: 1.2; }
+    h2 { font-size: 2.2rem; margin-bottom: 30px;}
+    h3 { font-size: 1.5rem; color: #fff !important; -webkit-text-fill-color: #fff !important;}
+
+    p {
+        font-size: 1.1rem;
+        color: #ccc;
+        max-width: 800px;
+    }
+
+    /* Hero Section */
+    #hero {
+        background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)), url('https://img.freepik.com/free-photo/abstract-technology-background-with-blue-circuit-board-pattern_1340-32509.jpg') no-repeat center center/cover;
+        padding-top: 120px;
+        padding-bottom: 120px;
+        border-bottom: none;
+    }
+
+    button {
+        background: linear-gradient(45deg, var(--secondary-gold), var(--primary-gold));
+        color: #000;
+        padding: 20px 50px;
+        font-size: 18px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 700;
+        border: none;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Montserrat', sans-serif;
+        transition: all 0.3s ease;
+        box-shadow: var(--glow-shadow);
+        position: relative;
+        overflow: hidden;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+    }
+
+    .card {
+        background: var(--bg-card);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        padding: 35px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        transition: all 0.4s ease;
+        position: relative;
+    }
+
+    .card:hover {
+        border-color: var(--primary-gold);
+        box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.1), 0 0 30px rgba(255, 215, 0, 0.2);
+        transform: scale(1.02);
+    }
+
+    .card strong {
+        color: var(--primary-gold);
+        font-size: 1.4rem;
+        display: block;
+        margin-top: 15px;
+    }
+    
+    .module-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .module-tag {
+        background: rgba(255, 215, 0, 0.1);
+        border: 1px solid var(--primary-gold);
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-family: 'Roboto Mono', monospace;
+    }
+
+    /* ESTILO DA FOTO */
+    .professor-container {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        flex-wrap: wrap;
+    }
+
+    .professor-image-wrapper {
+        position: relative;
+        width: 350px;
+        flex-shrink: 0;
+    }
+
+    .professor-photo {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        border: 2px solid var(--primary-gold);
+        box-shadow: var(--glow-shadow);
+        display: block;
+        object-fit: cover;
+    }
+    
+    .professor-image-wrapper::before {
+        content: '';
+        position: absolute;
+        top: -15px;
+        left: -15px;
+        width: 100%;
+        height: 100%;
+        border: 1px solid var(--tech-blue);
+        border-radius: 20px;
+        z-index: -1;
+        opacity: 0.6;
+    }
+
+    @keyframes shine {
+        to { background-position: 200% center; }
+    }
+
+    @media (max-width: 768px) {
+        h1 { font-size: 2.2rem; }
+        h2 { font-size: 1.8rem; }
+        section { padding: 60px 5%; }
+        button { width: 100%; padding: 15px 20px; }
+        
+        .professor-container {
+            justify-content: center;
+            text-align: center;
+            gap: 30px;
+        }
+        
+        .professor-image-wrapper {
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .professor-container p {
+            border-left: none;
+            padding-left: 0;
+            border-top: 2px solid var(--primary-gold);
+            padding-top: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<section id="hero">
+    <div data-aos="fade-up" data-aos-duration="1000">
+        <span class="tech-accent">// Protocolo de Iniciação</span>
+        <h1>A Nova Carreira dos Dentistas que Faturam Alto Fora da Clínica</h1>
+        <p>Transforme-se em <strong>Perito Judicial & Especialista em Odontologia Legal</strong>. Fature R$ 10.000 a R$ 25.000/mês atuando de forma técnica, valorizada e 100% online.</p>
+        <br>
+        <button>Quero acessar o sistema ➜</button>
+    </div>
+</section>
+
+<section>
+    <div data-aos="fade-right">
+        <span class="tech-accent">// Diagnóstico do Setor</span>
+        <h2>A dor silenciosa da odontologia clínica</h2>
+        <p>Concorrência desleal. Pacientes pedindo desconto. Convênios pagando centavos. Exaustão física e emocional. <span style="color: var(--primary-gold);">Erro do sistema: Você merece mais.</span></p>
+        <p>A verdade é: o mercado clínico está saturado — mas o jurídico está <strong>sedento</strong> por dentistas qualificados.</p>
+    </div>
+</section>
+
+<section style="background: linear-gradient(to right, #050505, #0a0a05);">
+    <div data-aos="zoom-in">
+         <span class="tech-accent">// O Upgrade</span>
+        <h2>A transformação</h2>
+        <p>Você será procurado por juízes e advogados, trabalhará online, emitirá laudos de qualquer lugar e será altamente remunerado pelo seu conhecimento técnico.</p>
+    </div>
+</section>
+
+<section>
+    <div data-aos="fade-up">
+        <h2>O Programa Dentista Blindado 360™</h2>
+        <div class="card">
+            <h3 style="margin-bottom: 20px;">Núcleo de Processamento de Dados:</h3>
+            <div class="module-list">
+                <span class="module-tag">⚖️ Odontologia Legal</span>
+                <span class="module-tag">🔍 Perícia Judicial</span>
+                <span class="module-tag">🛡️ Responsabilidade Civil</span>
+                <span class="module-tag">📄 Laudos Técnicos</span>
+                <span class="module-tag">❓ Quesitos</span>
+                <span class="module-tag">📢 Marketing Forense</span>
+                <span class="module-tag">🤖 IA aplicada à Odontologia</span>
+                <span class="module-tag">💰 Faturamento Estratégico</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="planos">
+    <h2>Planos de Inscrição</h2>
+    <div class="plans-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+        
+        <div class="card" data-aos="flip-left" data-aos-delay="100">
+            <span class="tech-accent">Nível 1</span>
+            <h3>SIMPLIGOLD</h3>
+            <ul style="list-style: none; padding: 0; margin: 20px 0; color: #ccc;">
+                <li>✓ Acesso 6 meses</li>
+                <li>✓ 1 bônus exclusivo</li>
+                <li>✓ Suporte via Telegram</li>
+            </ul>
+            <strong>R$ 1.197</strong>
+        </div>
+
+        <div class="card" data-aos="flip-left" data-aos-delay="200" style="border-color: var(--primary-gold); box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.1);">
+            <span class="tech-accent" style="color: var(--primary-gold)">// RECOMENDADO</span>
+            <h3>PREMIUM</h3>
+            <ul style="list-style: none; padding: 0; margin: 20px 0; color: #ccc;">
+                <li>✓ Acesso 12 meses</li>
+                <li>✓ Todos os bônus liberados</li>
+                <li>✓ Suporte VIP Prioritário</li>
+            </ul>
+            <strong>R$ 1.997</strong>
+        </div>
+
+        <div class="card" data-aos="flip-left" data-aos-delay="300">
+             <span class="tech-accent">Nível Máximo</span>
+            <h3>BLACK</h3>
+             <ul style="list-style: none; padding: 0; margin: 20px 0; color: #ccc;">
+                <li>✓ 12 meses de acesso</li>
+                <li>✓ Uma estratégia personalizada</li>
+                <li>✓ Triade de cursos, Marketing, IA para saúde e Dentista blindado.</li>
+                <li>✓ Revisão de laudos reais</li>
+            </ul>
+            <strong>R$ 2.997</strong>
+        </div>
+    </div>
+    <br>
+    <div style="text-align: center; margin-top: 30px;" data-aos="zoom-in">
+        <button>Quero garantir minha vaga agora ➜</button>
+    </div>
+</section>
+
+<section id="sobre-professor">
+    <div data-aos="fade-up" class="professor-container">
+        
+        <div class="professor-image-wrapper">
+            <img src="foto.jpg.jpg" alt="Dr. Luiz Felipe Ribeiro" class="professor-photo">
+        </div>
+
+        <div>
+            <h2>Sobre o professor</h2>
+            <p style="font-family: 'Roboto Mono', monospace; border-left: 3px solid var(--primary-gold); padding-left: 20px;">
+                <strong>Dr. Luiz Felipe Ribeiro</strong> — Cirurgião-Dentista, Especialista em Odontologia Legal, Pós Graduando em Ciências Forenses, Perito Judicial — TJSP, MBA Marketing Digital, Criador do Método Dentista Blindado™.
+            </p>
+        </div>
+    </div>
+</section>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ once: true, offset: 100 });
+</script>
+
+</body>
+</html>
